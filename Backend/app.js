@@ -18,15 +18,24 @@ const staffProjectRoutes = require("./staffProjectRoutes");
 // Quotation routes
 const quoteRoutes = require("./quoteRoutes");
 
+// Billing and payment routes
+const billingRoutes = require("./billingRoutes");
+
 const app = express();
 
-// CORS configuration
+// --------------------------------------------------
+// CORS CONFIGURATION
+// --------------------------------------------------
+
 app.use(cors({
     origin: "http://localhost",
     credentials: true
 }));
 
-// Middleware
+// --------------------------------------------------
+// MIDDLEWARE
+// --------------------------------------------------
+
 app.use(express.json());
 
 app.use(session({
@@ -39,19 +48,35 @@ app.use(session({
     }
 }));
 
-// Register customer and product API routes
+// --------------------------------------------------
+// REGISTER API ROUTES
+// --------------------------------------------------
+
+// Customer and product routes
 app.use("/api", productRoutes);
 app.use("/api", clientRoutes);
 app.use("/api", projectRoutes);
 
-// Register staff API routes
+// Staff authentication
 app.use("/api", staffRoutes);
-app.use("/api", staffProjectRoutes);
 
-// Register quotation API routes
+// Quotation routes
 app.use("/api", quoteRoutes);
 
-// Database health check
+// IMPORTANT:
+// Register billing BEFORE staffProjectRoutes.
+// staffProjectRoutes contains admin authentication
+// middleware that would otherwise intercept billing requests.
+
+app.use("/api", billingRoutes);
+
+// Staff project and installation management
+app.use("/api", staffProjectRoutes);
+
+// --------------------------------------------------
+// DATABASE HEALTH CHECK
+// --------------------------------------------------
+
 app.get("/api/health", async (req, res) => {
     try {
         const [rows] = await pool.query(
@@ -79,7 +104,10 @@ app.get("/api/health", async (req, res) => {
     }
 });
 
-// Start server
+// --------------------------------------------------
+// START SERVER
+// --------------------------------------------------
+
 const PORT = process.env.PORT || 5050;
 
 app.listen(PORT, () => {
