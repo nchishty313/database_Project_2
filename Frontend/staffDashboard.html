@@ -101,7 +101,8 @@
             background: #e5eeee;
         }
 
-        #message, #projectsMessage {
+        #message, #projectsMessage,
+        #installationOrdersMessage {
             margin-top: 15px;
         }
 
@@ -186,6 +187,13 @@
             align-items: center;
             gap: 15px;
             flex-wrap: wrap;
+        }
+
+        .installation-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
         }
 
         @media (max-width: 650px) {
@@ -358,11 +366,29 @@
 
     </section>
 
+    <!-- INSTALLATION MANAGEMENT -->
+    <section class="card">
+
+        <h3>Installation Management</h3>
+
+        <p>
+            Manage accepted customer projects, installation schedules,
+            installation progress and completion.
+        </p>
+
+        <button id="refreshInstallationOrdersButton" type="button">
+            Refresh Installation Orders
+        </button>
+
+        <p id="installationOrdersMessage" role="status"></p>
+
+        <div id="installationOrdersContainer"></div>
+
+    </section>
+
 </main>
 
-<script src="staffDashboard.js"></script>
+<script src="staffDashboard.js?v=4"></script>
 
 </body>
 </html>
-
-
