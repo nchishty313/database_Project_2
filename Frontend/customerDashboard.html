@@ -3,10 +3,128 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Customer Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        header, section {
+            background: white;
+            padding: 22px;
+            margin-bottom: 22px;
+            border-radius: 8px;
+        }
+
+        h1, h2, h3 {
+            color: #222;
+        }
+
+        button {
+            padding: 9px 15px;
+            margin: 5px 3px;
+            cursor: pointer;
+            border: 1px solid #555;
+            border-radius: 4px;
+            background: #222;
+            color: white;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        input, select, textarea {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            padding: 9px;
+            margin: 7px 0 14px;
+            box-sizing: border-box;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        .bill-card {
+            border: 1px solid #ddd;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+
+        .bill-card p {
+            margin: 8px 0;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .notice {
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 4px;
+        }
+
+        .error {
+            background: #ffe5e5;
+            color: #900;
+        }
+
+        .success {
+            background: #e5f5e8;
+            color: #175c28;
+        }
+
+        .payment-form, .dispute-form {
+            border-top: 1px solid #ddd;
+            margin-top: 15px;
+            padding-top: 12px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 9px;
+            text-align: left;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        .detail-section {
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                margin: 10px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
+<header>
     <h1>Welcome to Your Flooring Project Account!</h1>
 
     <h2 id="customerName">Loading...</h2>
@@ -14,8 +132,93 @@
     <p id="customerEmail"></p>
 
     <button id="logoutButton">Logout</button>
+</header>
 
-    <script src="customerDashboard.js"></script>
+<div id="notice" aria-live="polite"></div>
+
+<section>
+    <h2>My Bills</h2>
+
+    <p>View your flooring installation bills and outstanding balances.</p>
+
+    <button id="refreshBillingButton">Refresh Bills</button>
+
+    <div id="billsContainer">
+        Loading bills...
+    </div>
+</section>
+
+<section>
+    <h2>Payment Methods</h2>
+
+    <p>
+        Add a simulated payment method for project payment testing.
+        No actual card information or payment will be processed.
+    </p>
+
+    <form id="paymentMethodForm">
+
+        <label for="cardBrand">Card Brand</label>
+
+        <select id="cardBrand" required>
+            <option value="DEMO">DEMO</option>
+            <option value="VISA">VISA</option>
+            <option value="MASTERCARD">MASTERCARD</option>
+            <option value="AMEX">AMEX</option>
+            <option value="DISCOVER">DISCOVER</option>
+        </select>
+
+        <label for="lastFour">Last Four Digits</label>
+
+        <input
+            type="text"
+            id="lastFour"
+            maxlength="4"
+            pattern="[0-9]{4}"
+            placeholder="4242"
+            required
+        >
+
+        <label for="expiryMonth">Expiry Month</label>
+
+        <input
+            type="number"
+            id="expiryMonth"
+            min="1"
+            max="12"
+            placeholder="12"
+        >
+
+        <label for="expiryYear">Expiry Year</label>
+
+        <input
+            type="number"
+            id="expiryYear"
+            min="2000"
+            max="9999"
+            placeholder="2028"
+        >
+
+        <button type="submit">Add Payment Method</button>
+
+    </form>
+
+    <h3>Saved Payment Methods</h3>
+
+    <div id="paymentMethodsContainer">
+        Loading payment methods...
+    </div>
+</section>
+
+<section>
+    <h2>Bill Details and History</h2>
+
+    <div id="billDetailsContainer">
+        Select View Details on a bill to see its information.
+    </div>
+</section>
+
+<script src="customerDashboard.js?v=20261206"></script>
 
 </body>
 </html>
