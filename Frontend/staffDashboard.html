@@ -102,7 +102,8 @@
         }
 
         #message, #projectsMessage,
-        #installationOrdersMessage {
+        #installationOrdersMessage,
+        #billingMessage {
             margin-top: 15px;
         }
 
@@ -196,6 +197,75 @@
             margin-top: 12px;
         }
 
+        /* STAFF BILLING MANAGEMENT */
+
+        #staffBillingSection h3 {
+            color: #243d50;
+        }
+
+        #staffBillingSection h4 {
+            margin-top: 22px;
+            margin-bottom: 12px;
+        }
+
+        .billing-item-card {
+            border: 1px solid #d9e0e5;
+            border-radius: 8px;
+            padding: 18px;
+            margin: 15px 0;
+            background: #fafbfc;
+        }
+
+        .billing-item-card h4 {
+            margin-top: 0 !important;
+        }
+
+        .billing-item-card p {
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .billing-detail-section {
+            border-top: 1px solid #ddd;
+            padding-top: 12px;
+            margin-top: 18px;
+        }
+
+        .billing-detail-section p {
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        #billingDetails {
+            margin-top: 20px;
+            padding: 18px;
+            border: 1px solid #d9e0e5;
+            border-radius: 8px;
+            background: #fafbfc;
+        }
+
+        #billingDetails:empty {
+            display: none;
+        }
+
+        #billingDetails button {
+            margin: 5px;
+        }
+
+        #billingReadyOrders button {
+            background: #245b75;
+            color: white;
+        }
+
+        #billingBillsTable button {
+            background: #e5eeee;
+            color: #263746;
+        }
+
+        #billingMessage {
+            line-height: 1.5;
+        }
+
         @media (max-width: 650px) {
             .form-grid {
                 grid-template-columns: 1fr;
@@ -212,6 +282,10 @@
             .card {
                 padding: 16px;
             }
+
+            th, td {
+                padding: 8px;
+            }
         }
     </style>
 </head>
@@ -226,9 +300,10 @@
 <main>
 
     <h2>Staff Dashboard</h2>
-    <p>Manage flooring products and customer project requests.</p>
+    <p>Manage flooring products, customer projects, installations and billing.</p>
 
     <!-- ADD FLOORING PRODUCT -->
+
     <section class="card">
 
         <h3>Add New Flooring Product</h3>
@@ -317,6 +392,7 @@
     </section>
 
     <!-- FLOORING INVENTORY -->
+
     <section class="card">
 
         <h3>Flooring Product Inventory</h3>
@@ -347,6 +423,7 @@
     </section>
 
     <!-- CUSTOMER PROJECT REQUESTS -->
+
     <section class="card">
 
         <h3>Customer Project Requests</h3>
@@ -367,6 +444,7 @@
     </section>
 
     <!-- INSTALLATION MANAGEMENT -->
+
     <section class="card">
 
         <h3>Installation Management</h3>
@@ -386,19 +464,97 @@
 
     </section>
 
+    <!-- STAFF BILLING MANAGEMENT -->
+
+    <section class="card" id="staffBillingSection">
+
+        <h3>Billing Management</h3>
+
+        <p>
+            Generate bills for completed installation orders,
+            review customer payments, manage disputes,
+            revisions and refunds.
+        </p>
+
+        <button
+            id="refreshBillingButton"
+            type="button">
+            Refresh Billing
+        </button>
+
+        <p id="billingMessage" role="status"></p>
+
+        <!-- COMPLETED ORDERS READY FOR BILLING -->
+
+        <section>
+
+            <h4>Completed Orders Ready for Billing</h4>
+
+            <div id="billingReadyOrders"></div>
+
+        </section>
+
+        <!-- ALL CUSTOMER BILLS -->
+
+        <section>
+
+            <h4>All Customer Bills</h4>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Bill ID</th>
+                            <th>Order ID</th>
+                            <th>Project ID</th>
+                            <th>Customer</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                            <th>Paid</th>
+                            <th>Balance</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="billingBillsTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- BILL DETAILS -->
+
+        <section>
+
+            <h4>Bill Details and Management</h4>
+
+            <div id="billingDetails"></div>
+
+        </section>
+
+    </section>
+
     <!-- ANNA'S BUSINESS REPORTS -->
+
     <!-- Report interface is created by staffReports.js -->
 
 </main>
 
 <!-- EXISTING STAFF DASHBOARD JAVASCRIPT -->
+
 <script src="staffDashboard.js?v=4"></script>
 
-<!-- NEW STAFF REPORTS JAVASCRIPT -->
+<!-- STAFF BILLING JAVASCRIPT -->
+
+<script src="staffBilling.js?v=1"></script>
+
+<!-- STAFF REPORTS JAVASCRIPT -->
+
 <script src="staffReports.js?v=1"></script>
 
 </body>
 </html>
-
-
-
