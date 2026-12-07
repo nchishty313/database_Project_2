@@ -21,6 +21,9 @@ const quoteRoutes = require("./quoteRoutes");
 // Billing and payment routes
 const billingRoutes = require("./billingRoutes");
 
+// Staff reports
+const staffReportRoutes = require("./staffReportRoutes");
+
 const app = express();
 
 // --------------------------------------------------
@@ -64,11 +67,14 @@ app.use("/api", staffRoutes);
 app.use("/api", quoteRoutes);
 
 // IMPORTANT:
-// Register billing BEFORE staffProjectRoutes.
-// staffProjectRoutes contains admin authentication
-// middleware that would otherwise intercept billing requests.
+// Register billing before staffProjectRoutes.
+// This prevents staffProjectRoutes middleware
+// from intercepting billing requests.
 
 app.use("/api", billingRoutes);
+
+// Staff reports
+app.use("/api", staffReportRoutes);
 
 // Staff project and installation management
 app.use("/api", staffProjectRoutes);
@@ -115,3 +121,4 @@ app.listen(PORT, () => {
         `Server running at http://localhost:${PORT}`
     );
 });
+
