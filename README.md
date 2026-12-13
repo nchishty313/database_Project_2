@@ -428,7 +428,7 @@ Both team members participate in the project demonstration.
 
 The presentation covers the customer interface, staff functionality, quotations, installations, billing, simulated payments, and the ten SQL business reports.
 
-**Presentation Video Link:** [Add video URL]
+**Presentation Video Link:  https://youtu.be/3Zw1KUM7F3s
 
 ## 14. Troubleshooting
 
